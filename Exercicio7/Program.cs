@@ -4,21 +4,18 @@ bool repetir = true;
 
 do
 {
-    Console.Write("Digite um número inteiro maior que zero: ");
-    int numero = int.Parse(Console.ReadLine());
+    Console.Write("Digite a quantidade de termos para a sequência: ");
+    int qtdTermos = int.Parse(Console.ReadLine());
 
-    if (numero > 0 )
+    if (qtdTermos > 0 )
     {
-        int n1 = 1, n2 = 1, n3 = 0;
-        Console.Write($"{n1} ");
-        Console.Write($"{n2} ");
-        n3 = n1 + n2;
-        for (int i = 0;i < numero-2;i++)
+        ulong auxiliar1 = 0, auxiliar2 = 1, numeroAtual = 0;
+        for (int i = 0;i < qtdTermos;i++)
         {
-            Console.Write($"{n3} ");
-            n1 = n2;
-            n2 = n3;
-            n3 = n1 + n2;
+            Console.WriteLine($"Posição {i + 1}: {numeroAtual}");
+            auxiliar1 = auxiliar2;
+            auxiliar2 = numeroAtual;
+            numeroAtual = auxiliar1 + auxiliar2;
         }
         repetir = false;
     }
@@ -26,3 +23,4 @@ do
         Console.WriteLine("Número inserido é inválido! Tente novamente!");
 
 } while (repetir);
+
