@@ -1,8 +1,10 @@
-﻿Console.Write("Digite um número inteiro para calcular o fatorial: ");
+﻿// -- Corrigido --
+
+Console.Write("Digite um número inteiro para calcular o fatorial: ");
 int numero = int.Parse(Console.ReadLine());
 
-int resultado = numero;
-for (int i = numero - 1; i > 0; i--)
+long resultado = 1;
+for (int i = numero; i > 0; i--)
 {
     resultado *= i;
 }
